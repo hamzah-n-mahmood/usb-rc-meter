@@ -30,8 +30,8 @@ Explore every number interactively on the companion dashboard: https://hamzah-n-
 
 The code is published as it was in 2014, mistakes included: Episode 5 walks through them. Known issues:
 - **Clock: 4 MHz, not 8.** The firmware never writes OSCCON, so the PIC16F886 stays at its 4 MHz reset default instead of the 8 MHz the project settings assume. This is worked out from the files, not measured on a board. Three later patches fit that: the app opens the port at 4800 baud (`Form1.vb`, line 104), it doubles the capacitance (line 256), and the firmware's overflow limit is 55 instead of 110. The firmware and the app work together as published. To run at 8 MHz, change both sides together: `OSCCON = 0x70;` at the start of `main` and the limit back to 110 in the firmware; 9600 baud and no doubling in the app. Changing only one side breaks the serial link. Then verify the timing: toggle a pin, or measure a known capacitor.
-- Interrupts are enabled (GIE, PEIE, RCIE, TMR1IE) but no interrupt routine is written. Fix: keep them off while polling, or write a handler.
-- Capacitance is timed by software polling, which adds 5–10 Timer1 counts; the app subtracts 5. Better: let comparator C2 gate Timer1 (T1GSS = 0, TMR1GE = 1).
+- Interrupts are enabled (GIE, PEIE, RCIE, TMR1IE) but no interrupt routine is written. Fix: keep them off while polling (delete `GIE_bit = 1` in `main` and `INTCON= 0xC0` in `Initialize_Timer`), or write a handler.
+- Capacitance is timed by software polling. One trip round the loop takes 18 Timer1 counts, so the timer stops 4–22 counts late; it also starts 2 counts late, so a reading is 2–20 counts high (worked out from the compiled code). The app subtracts a fixed 5. Better, but untested: let comparator C2 gate Timer1 (T1GSS = 0, TMR1GE = 1).
 - The app finds the USB–UART bridge by its device name, which only works with that adapter's driver.
 
 ### Building the PC app

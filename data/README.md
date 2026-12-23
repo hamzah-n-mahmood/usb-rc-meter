@@ -23,7 +23,7 @@ Experiment 4 (simulated in Proteus): capacitance readings against the rated valu
 Columns: rated_F, simulated_reading_F, error_pct, extra_timer_counts
 
 ## `EP05/protocol_examples.csv`
-Example text frames sent from the PIC to the PC, how each is decoded, and what the 2014 app showed.
+Example replies, without the spaces the PIC adds. The seven readings were typed in by hand in 2014 to test the PC app. The file gives how each is decoded, and what the app showed. The capacitance rows assume the 8 MHz clock of the design, so one tick is 0.5 µs.
 
 Columns: frame, type, field_1, field_2, formula, GUI_display_2014, note
 

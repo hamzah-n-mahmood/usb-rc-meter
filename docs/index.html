@@ -251,7 +251,7 @@ window.RC_DATA = {"exp1_current": {"title": "Exp. 1 current-source sweep", "desc
       </div>
       <div class="rc-card rc-wide" id="proteus-table-card">
         <h3>Proteus results</h3>
-        <p class="rc-note">"Extra timer counts" is the reading's excess over the ideal count, in 0.5&nbsp;µs ticks.</p>
+        <p class="rc-note">"Extra timer counts" is the reading's excess over the ideal count, in 0.5&nbsp;µs ticks. For the larger capacitors this column isn't the firmware's delay: hundreds of counts there are still under 1&nbsp;% of the reading.</p>
         <div class="rc-scroll">
           <table class="rc-table" id="proteus-table" data-source="exp4_proteus" data-row-key="rated_F">
             <thead><tr>
@@ -269,16 +269,16 @@ window.RC_DATA = {"exp1_current": {"title": "Exp. 1 current-source sweep", "desc
 
   <!-- EP5 -->
   <section class="rc-section" id="ep5" role="tabpanel" aria-labelledby="tab-ep5" hidden>
-    <h2>What the PIC sent, and what the PC showed</h2>
-    <p class="rc-intro">Each frame is a short text message over the serial link. The PC app turns it into a reading with the formula shown. Episode&nbsp;5 decodes each one, including the two firmware bugs.</p>
+    <h2>What a reply looks like, and what the PC makes of it</h2>
+    <p class="rc-intro">Each reply is one short line of text. The PC app turns it into a reading with the formula shown. In 2014 I typed the seven readings below in by hand to test the app. The capacitance ones assume a timer tick of 0.5&nbsp;µs, from the 8&nbsp;MHz clock I designed for. By the code the chip runs at 4&nbsp;MHz, so a tick is 1&nbsp;µs, and the published app doubles every capacitance, which makes up for it. The table gives the thesis results, without the doubling: for F47R19192 the published app would show 94.04&nbsp;µF. Episode&nbsp;5 tells the story.</p>
     <div class="rc-card" id="frames-card">
       <div class="rc-scroll">
         <table class="rc-table" id="frames-table" data-source="protocol_frames" data-row-key="frame">
           <thead><tr>
-            <th data-field="frame">Frame</th>
+            <th data-field="frame">Reply</th>
             <th data-field="type">Type</th>
-            <th data-field="field_1">Field 1</th>
-            <th data-field="field_2">Field 2</th>
+            <th data-field="field_1">First part</th>
+            <th data-field="field_2">Second part</th>
             <th data-field="formula">Formula</th>
             <th data-field="GUI_display_2014">PC app showed</th>
             <th data-field="note">Note</th>

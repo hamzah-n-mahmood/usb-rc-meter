@@ -28,7 +28,7 @@ Example replies, without the spaces the PIC adds. The seven readings were typed 
 Columns: frame, type, field_1, field_2, formula, GUI_display_2014, note
 
 ## `EP06/exp6_resistance.csv`
-Experiment 6: 27 resistors measured once each on my meter, the SANWA CD800a and the TE-832B.
+Experiment 6: 27 resistors, with one recorded reading each from my meter, the SANWA CD800a and the TE-832B. The CD800a's uncertainty is worked out from its manual, which gives a different limit for each range.
 
 Columns: rated_ohm, tolerance_pct, SANWA_CD800a_ohm, TE832B_ohm, RC_meter_ohm, err_vs_rated_pct, err_vs_CD800a_pct, CD800a_spec_uncertainty_pct, note
 

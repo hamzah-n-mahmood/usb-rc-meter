@@ -13,7 +13,7 @@ Experiment 1: the voltage across each test resistor on each current stage, and t
 Columns: stage, R_DUT_ohm (test resistor), V_RDUT_V (volts across it), I_C (current), I_unit
 
 ## `EP03/stage_resolution_table.csv`
-Each current stage's current, the resistance one ADC count stands for, and the largest resistance it can read.
+Each current stage's current (the values the PC app uses), the resistance one ADC count stands for, and the largest resistance it can read.
 
 Columns: stage, current_A, ohms_per_count, max_R_ohm (1023 counts)
 

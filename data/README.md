@@ -8,7 +8,7 @@ What the 2014 thesis claimed, the evidence it gave, and the status after the rev
 Columns: item, thesis_claim_2014, evidence_in_thesis, status_after_review, episode
 
 ## `EP02/exp1_constant_current_stages.csv`
-Experiment 1: the voltage across each test resistor on each current stage, and the current that implies.
+Experiment 1: the voltage across each test resistor on each current stage, and the current that implies. In the rows with 0 Ω, the current was read directly.
 
 Columns: stage, R_DUT_ohm (test resistor), V_RDUT_V (volts across it), I_C (current), I_unit
 

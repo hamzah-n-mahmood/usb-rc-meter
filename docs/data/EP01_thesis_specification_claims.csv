@@ -3,7 +3,7 @@ Resistance range,50 ohm - 2 Mohm (4 stages),Exp. 6 tested 1 ohm - 10 Mohm; highe
 Capacitance range,1 nF - 100 uF,Exp. 4 (Proteus) + Exp. 6,1 nF read +9 %; 100 uF read 110.18 uF (part tolerance +20 %),EP04/EP06
 Power,USB 5 V (max 5 V / 500 mA),Kollman & Betten (2005),VBUS 4.75-5.25 V in April 2014 (5.50 V max since Aug 2014; 4.40 V low-power); design is ratiometric,EP01/EP03
 Accuracy,"""extremely close"" to other meters; within rated tolerance",Exp. 6 single readings,-0.8 to -1.8 % vs CD800a (390 ohm-46 kohm); 8 of 11 within CD800a's own limit; 3 just outside,EP06
-Temperature compensation,"""tremendously minimized"" by D1",None (theory only),Untested; estimate ~1-1.5 % per +20 C,EP02
+Temperature compensation,"""tremendously minimized"" by D1",None (theory only),Untested; estimate 0.5-1.5 % per +20 C on Stage 1,EP02
 Microcontroller clock,8 MHz (0.5 us Timer1 tick),Compiler setting Clock=8000000,OSCCON never written; PIC16F886 default 4 MHz - verify on hardware,EP05
 Cost,RM 81.90 estimated / RM 61.00 actual,Appendix D,UC00A bridge = RM 39 (64 %); CH340 UC00C now RM 15.75,EP01 (description)
 Software,Windows 7 & 8 (64-bit); .NET 4.5,Screenshots,All tested Windows versions out of support (7: 2020; 8.1: 2023; 10: Oct 2025),EP05
